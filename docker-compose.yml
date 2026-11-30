@@ -1,22 +1,39 @@
+
 services:
   web:
     build:
       context: .
       dockerfile: Dockerfile
+
     image: shizu-portfolio:latest
     container_name: shizu-portfolio
+
     restart: unless-stopped
+
+    # Frontend disponível na porta 5174 do host
     ports:
-      # Acesse http://localhost:8080 (ou defina PORT no .env)
-      - "${PORT:-8080}:80"
+      - "5174:80"
+
+    # Rede compartilhada com o Reverse Proxy
+    networks:
+      - shizu-proxy
+
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz > /dev/null || exit 1"]
+      test:
+        - CMD-SHELL
+        - wget -qO- http://127.0.0.1/healthz > /dev/null || exit 1
       interval: 30s
       timeout: 5s
       start_period: 10s
       retries: 3
+
     logging:
       driver: json-file
       options:
         max-size: "10m"
         max-file: "3"
+
+networks:
+  shizu-proxy:
+    external: true
+    name: shizu-proxy
