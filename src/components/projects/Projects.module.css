@@ -1,0 +1,133 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.smallCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  height: 100%;
+  padding: 1.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  transition:
+    border-color 0.3s,
+    transform 0.3s var(--ease);
+}
+
+.smallCard:hover {
+  border-color: rgba(167, 139, 250, 0.3);
+  transform: translateY(-2px);
+}
+
+.smallTop {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.smallStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #a7f3c9;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.smallStatus i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.smallStack {
+  color: var(--muted-soft);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.smallTitle {
+  margin-top: 0.3rem;
+  font-size: 1.5rem;
+}
+
+.smallText {
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  margin-bottom: 0.4rem;
+}
+
+/* ----------------------------- Próximo CTA ----------------------------- */
+
+.next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 1rem;
+  padding: clamp(1.4rem, 2.6vw, 2rem);
+  border: 1px dashed rgba(167, 139, 250, 0.24);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(80% 120% at 100% 0%, rgba(124, 58, 237, 0.08), transparent 60%),
+    rgba(255, 255, 255, 0.012);
+  transition:
+    border-color 0.3s,
+    background-color 0.3s;
+}
+
+.next:hover {
+  border-color: rgba(167, 139, 250, 0.4);
+  background-color: rgba(139, 92, 246, 0.02);
+}
+
+.nextCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  max-width: 62ch;
+}
+
+.nextTitle {
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  font-weight: 500;
+}
+
+.nextText {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.next > .btn {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 760px) {
+  .next {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .next > .btn {
+    width: 100%;
+  }
+}

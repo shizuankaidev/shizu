@@ -1,0 +1,322 @@
+.footer {
+  position: relative;
+}
+
+.contact {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(900px 500px at 85% 0%, rgba(109, 40, 217, 0.13), transparent 65%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.012), transparent 60%);
+}
+
+.glow {
+  position: absolute;
+  top: -30%;
+  left: -10%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.1), transparent 65%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.contactInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 440px);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.title {
+  max-width: 14ch;
+  margin-top: 1.2rem;
+  font-size: clamp(2.05rem, 4.4vw, 3.5rem);
+}
+
+.text {
+  max-width: 48ch;
+  margin-top: 1.15rem;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.6rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(110, 231, 168, 0.18);
+  border-radius: 999px;
+  background: rgba(110, 231, 168, 0.05);
+  color: #a7f3c9;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.03em;
+}
+
+.availability span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px rgba(110, 231, 168, 0.8);
+}
+
+.budgetButton {
+  margin-top: 1.6rem;
+}
+
+/* ------------------------------- Cards -------------------------------- */
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  transition:
+    border-color 0.3s var(--ease),
+    background-color 0.3s var(--ease),
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+.card:hover {
+  border-color: rgba(167, 139, 250, 0.3);
+  background: rgba(139, 92, 246, 0.045);
+  transform: translateY(-2px);
+  box-shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.9);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 9px;
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--violet-bright);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-soft);
+}
+
+.cardIndex {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.18);
+}
+
+.value {
+  color: var(--text);
+  font-size: clamp(0.9rem, 1.6vw, 1rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  word-break: break-word;
+  transition: color 0.2s;
+}
+
+.value:hover {
+  color: var(--violet-light);
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.5rem;
+  margin-left: -0.5rem;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.copyButton:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.openLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--violet-bright);
+  font-size: 0.74rem;
+  font-weight: 500;
+  transition: gap 0.25s var(--ease), color 0.2s;
+}
+
+a.openLink:hover,
+.card:hover .openLink {
+  gap: 0.45rem;
+  color: var(--violet-light);
+}
+
+.whatsappCard {
+  color: var(--text);
+}
+
+.whatsappCard .openLink {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  width: 100%;
+}
+
+/* ------------------------------- Rodapé -------------------------------- */
+
+.bottom {
+  border-top: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.bottomInner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding-block: 1.35rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  border-radius: 8px;
+}
+
+.brand i {
+  color: var(--violet-bright);
+  font-style: normal;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-left: auto;
+}
+
+.links a,
+.links button {
+  color: var(--muted);
+  font-size: 0.76rem;
+  transition: color 0.2s;
+}
+
+.links a:hover,
+.links button:hover {
+  color: var(--text);
+}
+
+.copyright {
+  width: 100%;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted-soft);
+  font-size: 0.7rem;
+}
+
+.toTop {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  transition:
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.25s var(--ease),
+    background-color 0.25s;
+}
+
+.toTop:hover {
+  color: var(--text);
+  border-color: rgba(167, 139, 250, 0.35);
+  background: rgba(139, 92, 246, 0.1);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+  .contactInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .cards {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .links {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    flex-wrap: wrap;
+    gap: 0.9rem 1.2rem;
+  }
+
+  .toTop {
+    margin-left: auto;
+  }
+
+  .copyright {
+    padding-top: 0.9rem;
+    border-top: 0;
+  }
+}
