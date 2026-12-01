@@ -1,3 +1,5 @@
+import { routePath } from '../lib/router'
+
 /**
  * Dados institucionais da Shizu.inc.
  * Este é o único lugar onde contatos e rotas de navegação devem ser alterados.
@@ -15,8 +17,8 @@ export const site = {
   },
   availability: 'Disponível para novos projetos',
   nav: {
-    about: '#/sobre',
-    services: '#/servicos',
+    about: routePath('sobre'),
+    services: routePath('servicos'),
   },
 } as const
 

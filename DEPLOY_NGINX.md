@@ -213,10 +213,10 @@ Nesse caso, os arquivos devem estar em `/var/www/shizuPortifolio/`.
 
 ### Fallback de SPA
 
-O roteamento da aplicação usa **hash** (`#/sobre`, `#/servicos`), então o
-servidor sempre recebe apenas `/shizuPortifolio/`. O fallback
-`try_files ... /shizuPortifolio/index.html` é mantido por robustez: garante que
-qualquer caminho inesperado continue abrindo a aplicação em vez de retornar 404.
+O roteamento da aplicação usa a **History API** (`/shizuPortifolio/` e
+`/shizuPortifolio/servicos`), então o servidor também recebe esses caminhos.
+O fallback `try_files ... /shizuPortifolio/index.html` é obrigatório: garante
+que refresh e deep links abram a aplicação em vez de retornar 404.
 
 ---
 
@@ -267,9 +267,9 @@ curl -I http://seu-dominio.com/shizuPortifolio/favicon.svg
 ### Navegação
 
 1. Abra `http://seu-dominio.com/shizuPortifolio/`.
-2. Alterne entre **Sobre mim** (`#/sobre`) e **Serviços e projetos**
-   (`#/servicos`).
-3. Recarregue a página: a rota por hash deve permanecer.
+2. Alterne entre **Sobre mim** (`/shizuPortifolio/`) e **Serviços e projetos**
+   (`/shizuPortifolio/servicos`).
+3. Recarregue a página: a URL limpa deve permanecer e o conteúdo deve abrir.
 4. Teste o formulário de orçamento e o botão de WhatsApp.
 5. Teste em larguras mobile (360 px, 390 px, 768 px) e desktop.
 
@@ -309,6 +309,6 @@ mantenha uma cópia da versão anterior antes de sincronizar.
 - [ ] `nginx -t` aprovado
 - [ ] `/shizuPortifolio/` responde 200
 - [ ] assets e favicon respondem 200
-- [ ] navegação por hash funciona após refresh
+- [ ] URLs limpas e navegação funcionam após refresh (SPA fallback)
 - [ ] formulário de orçamento abre o WhatsApp com a mensagem preenchida
 - [ ] contatos `pedrosoares10100@gmail.com` e `+55 34 99638-5917` funcionam

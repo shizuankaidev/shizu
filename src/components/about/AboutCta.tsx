@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { site } from '../../data/site'
 import { useBudgetIntent } from '../../context/BudgetIntent'
+import { routeClick, routePath } from '../../lib/router'
 import { Reveal } from '../ui/Reveal'
 import styles from './AboutCta.module.css'
 
@@ -35,7 +36,11 @@ export function AboutCta() {
                 Solicitar orçamento
                 <ArrowUpRight size={16} aria-hidden="true" />
               </button>
-              <a href="#/servicos" className="btn btn--ghost">
+              <a
+                href={routePath('servicos')}
+                className="btn btn--ghost"
+                onClick={routeClick('servicos')}
+              >
                 Ver serviços e projetos
               </a>
               <span className={styles.status}>

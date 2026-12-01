@@ -10,7 +10,7 @@ import { AboutPage } from './pages/AboutPage'
 import { ServicesPage } from './pages/ServicesPage'
 
 function skipToContent(event: MouseEvent<HTMLAnchorElement>) {
-  // O href="#conteudo" não pode virar rota: o roteador usa hash.
+  // Evita que o href auxiliar altere a URL: a navegação usa a History API.
   event.preventDefault()
   const main = document.getElementById('conteudo')
   if (!main) return

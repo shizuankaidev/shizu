@@ -3,6 +3,7 @@ import { ArrowUp, ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
 import { site } from '../../data/site'
 import { getMailtoUrl, getWhatsAppUrl } from '../../lib/whatsapp'
 import { scrollToTop } from '../../lib/scroll'
+import { routeClick } from '../../lib/router'
 import { useBudgetIntent } from '../../context/BudgetIntent'
 import { Logo } from '../brand/Logo'
 import { Reveal } from '../ui/Reveal'
@@ -150,7 +151,12 @@ export function Footer() {
 
       <div className={styles.bottom}>
         <div className={`container ${styles.bottomInner}`}>
-          <a href="#/sobre" className={styles.brand} aria-label="Shizu.inc — início">
+          <a
+            href={site.nav.about}
+            className={styles.brand}
+            aria-label="Shizu.inc — início"
+            onClick={routeClick('sobre')}
+          >
             <Logo size={26} />
             <span>
               {site.wordmark}
@@ -159,8 +165,12 @@ export function Footer() {
           </a>
 
           <nav className={styles.links} aria-label="Rodapé">
-            <a href="#/sobre">Sobre mim</a>
-            <a href="#/servicos">Serviços e projetos</a>
+            <a href={site.nav.about} onClick={routeClick('sobre')}>
+              Sobre mim
+            </a>
+            <a href={site.nav.services} onClick={routeClick('servicos')}>
+              Serviços e projetos
+            </a>
             <button
               type="button"
               onClick={() => requestBudget({ service: 'desenvolvimento' })}

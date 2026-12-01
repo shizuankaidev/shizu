@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import { Reveal } from '../ui/Reveal'
 import { scrollToSection } from '../../lib/scroll'
+import { routeClick, routePath } from '../../lib/router'
 import { HeroVisual } from './HeroVisual'
 import styles from './Hero.module.css'
 
@@ -33,7 +34,11 @@ export function Hero() {
 
           <Reveal delay={0.18}>
             <div className={styles.actions}>
-              <a href="#/servicos" className="btn btn--primary">
+              <a
+                href={routePath('servicos')}
+                className="btn btn--primary"
+                onClick={routeClick('servicos')}
+              >
                 Conhecer meu trabalho
                 <ArrowRight size={17} aria-hidden="true" />
               </a>
@@ -54,7 +59,11 @@ export function Hero() {
               <li>Infraestrutura e deploy</li>
               <li>Segurança aplicada</li>
               <li className={styles.focusMore}>
-                <a href="#/servicos" className={styles.focusLink}>
+                <a
+                  href={routePath('servicos')}
+                  className={styles.focusLink}
+                  onClick={routeClick('servicos')}
+                >
                   Ver serviços
                   <ArrowUpRight size={13} aria-hidden="true" />
                 </a>

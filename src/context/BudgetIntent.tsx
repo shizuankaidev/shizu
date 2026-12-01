@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from 'react'
 import type { ServiceId } from '../data/services'
+import { navigate } from '../lib/router'
 
 export type BudgetIntent = {
   id: number
@@ -37,9 +38,7 @@ export function BudgetIntentProvider({ children }: { children: ReactNode }) {
       message: options.message,
     })
 
-    if (!window.location.hash.startsWith('#/servicos')) {
-      window.location.hash = '#/servicos'
-    }
+    navigate('servicos')
   }, [])
 
   const value = useMemo(

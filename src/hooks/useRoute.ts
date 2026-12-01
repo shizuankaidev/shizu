@@ -1,38 +1,27 @@
 import { useEffect, useState } from 'react'
+import { readRoute, subscribeToRoute, type Route } from '../lib/router'
 
-export type Route = 'sobre' | 'servicos'
+export type { Route } from '../lib/router'
 
 const pageTitles: Record<Route, string> = {
   sobre: 'Shizu.inc — Desenvolvimento, infraestrutura e segurança',
   servicos: 'Serviços e projetos — Shizu.inc',
 }
 
-function readRoute(): Route {
-  const hash = window.location.hash.replace(/^#\/?/, '')
-  return hash.startsWith('servicos') ? 'servicos' : 'sobre'
-}
-
 /**
- * Roteamento leve por hash.
- *
- * Funciona em qualquer subdiretório e sobrevive a um refresh mesmo se o
- * fallback do servidor não estiver configurado — sem depender de basename.
+ * Roteamento leve pela History API, equivalente a um BrowserRouter.
+ * A URL permanece limpa: /shizuPortifolio/ e /shizuPortifolio/servicos.
  */
 export function useRoute(): Route {
   const [route, setRoute] = useState<Route>(readRoute)
 
   useEffect(() => {
-    if (!window.location.hash) {
-      window.history.replaceState(null, '', '#/sobre')
-    }
-
-    const handleHashChange = () => {
+    const syncRoute = () => {
       setRoute(readRoute())
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
     }
 
-    window.addEventListener('hashchange', handleHashChange)
-    return () => window.removeEventListener('hashchange', handleHashChange)
+    return subscribeToRoute(syncRoute)
   }, [])
 
   useEffect(() => {

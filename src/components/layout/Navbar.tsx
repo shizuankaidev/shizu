@@ -4,6 +4,7 @@ import { ArrowUpRight, Mail, Menu, X } from 'lucide-react'
 import { site } from '../../data/site'
 import { getWhatsAppUrl } from '../../lib/whatsapp'
 import { scrollToSection, scrollToTop } from '../../lib/scroll'
+import { routeClick } from '../../lib/router'
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 import type { Route } from '../../hooks/useRoute'
 import { useBudgetIntent } from '../../context/BudgetIntent'
@@ -82,11 +83,6 @@ export function Navbar({ route }: { route: Route }) {
 
   const closeMenu = () => setOpen(false)
 
-  const handleBrandClick = () => {
-    closeMenu()
-    if (route === 'sobre') scrollToTop()
-  }
-
   const goContact = () => {
     const wasOpen = open
     closeMenu()
@@ -104,7 +100,10 @@ export function Navbar({ route }: { route: Route }) {
         <a
           href={site.nav.about}
           className={styles.brand}
-          onClick={handleBrandClick}
+          onClick={routeClick('sobre', () => {
+            closeMenu()
+            if (route === 'sobre') scrollToTop()
+          })}
           aria-label="Shizu.inc — ir para o início"
         >
           <span className={styles.logoWrap}>
@@ -125,6 +124,7 @@ export function Navbar({ route }: { route: Route }) {
                 href={item.href}
                 className={styles.tab}
                 aria-current={active ? 'page' : undefined}
+                onClick={routeClick(item.route)}
               >
                 {active ? (
                   <motion.span
@@ -183,7 +183,7 @@ export function Navbar({ route }: { route: Route }) {
                     href={item.href}
                     className={styles.mobileLink}
                     aria-current={route === item.route ? 'page' : undefined}
-                    onClick={closeMenu}
+                    onClick={routeClick(item.route, closeMenu)}
                     initial={reduced ? false : { opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.06 + index * 0.06, duration: 0.4 }}
